@@ -1,0 +1,186 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle, #d1f07d 0%, #f3fc78 75%);
+  font-family: 'VT323', monospace;
+  color: black;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.03),
+    rgba(255,255,255,.03) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  z-index: 50;
+}
+
+h1 {
+  font-family: 'Press Start 2P';
+  font-size: 44px;
+  margin: 25px 0;
+  color: red;
+  text-shadow: 3px 3px black;
+}
+
+h1:hover {
+    text-shadow: 0.04em 0.04em #fc0049, 0.08em 0.08em #fe8f01,
+      0.12em 0.12em #fdf21f, 0.16em 0.16em #3fdf4b, 0.2em 0.2em #3462fe;
+}
+
+.wrapper {
+  background: #d1f07d ;
+  border: 3px solid black;
+  padding: 25px 30px;
+  border-radius: 14px;
+  box-shadow: 0 0 25px rgba(0,255,170,.8);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+
+.game-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 14px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+
+.card-container {
+  width: 90px;
+  height: 90px;
+  perspective: 900px;
+  position: relative;
+}
+
+
+.card-before,
+.card-after {
+  position: absolute;        
+  inset: 0;                  
+  border-radius: 8px;
+  border: 3px solid red;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  backface-visibility: hidden;
+  transition: transform 0.6s ease;
+}
+.image {
+  width: 100px;
+  height: auto;
+  filter: drop-shadow(0 0 6px black);
+}
+
+
+.card-before {
+  background:#d1f07d;
+  font-size: 2.8em;
+}
+
+.card-after {
+  background: #d1f07d ;
+  transform: rotateY(180deg);
+}
+
+
+.card-container.flipped .card-before {
+  transform: rotateY(180deg);
+}
+
+.card-container.flipped .card-after {
+  transform: rotateY(0deg);
+}
+
+
+.card-container.matched {
+  box-shadow: 0 0 18px red;
+}
+
+.controls-container {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.92);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+button {
+  font-family: 'Press Start 2P';
+  font-size: 18px;
+  padding: 15px 26px;
+  margin: 10px;
+  background: #d1f07d ;
+  color: black;
+  border: 2px solid black;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0,255,170,.7);
+}
+
+button:hover {
+  background: #00ffaa;
+  color: black;
+}
+
+.hide {
+  display: none;
+}
+
+#result h2 {
+  font-size: 32px;
+}
+
+#result h4 {
+  font-size: 22px;
+}
+.home-button {
+  display: inline-block;
+  text-decoration: none;
+
+  font-family: 'Press Start 2P';
+  font-size: 18px;
+  padding: 15px 26px;
+  margin: 10px;
+
+  background: #d1f07d;
+  color: black;
+  border: 2px solid black;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0,255,170,.7);
+}
+
+.home-button:hover {
+  background: #00ffaa;
+  color: black;
+}
